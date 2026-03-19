@@ -1,0 +1,28 @@
+repos:
+-   repo: https://github.com/psf/black
+    rev: 23.7.0
+    hooks:
+    - id: black
+-   repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: 'v0.0.278'
+    hooks:
+    -   id: ruff
+        args: [--fix]
+-   repo: https://github.com/asottile/blacken-docs
+    rev: 1.15.0
+    hooks:
+    -   id: blacken-docs
+-   repo: local
+    hooks:
+    -   id: docautogenerate
+        name: docsautogenerate
+        entry: bash -c 'cd ./docs/ && bash autogenerate.sh'
+        language: system
+        pass_filenames: false
+-   repo: https://github.com/nbQA-dev/nbQA
+    rev: 1.7.0
+    hooks:
+    -   id: nbqa-black
+    -   id: nbqa-ruff
+        additional_dependencies: [ruff==v0.0.277]
+
